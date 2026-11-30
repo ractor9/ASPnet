@@ -1,0 +1,6 @@
+@ASPnet_HostAddress = http://localhost:5161
+
+GET {{ASPnet_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
