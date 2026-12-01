@@ -1,20 +1,28 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using RefugiAnimals;
 
 namespace RefugiAnimals;
 
 [ApiController]
 [Route("api/adoptants")]
-public class AdoptantController
+public class AdoptantsController : ControllerBase
 {
-    private RefugiContext _context;
-    private readonly AnimalService _adoptantService;
-    public AdoptantController(AnimalService adoptantService)   // no hi ha @Autowired:
-    {                                                                // s'injecta pel constructor
+    private readonly AdoptantService _adoptantService;
+
+    public AdoptantsController(AdoptantService adoptantService)
+    {
         _adoptantService = adoptantService;
     }
-    [HttpGet("{DNI}/animals")]                                     // GET /api/professors/3
-    public async Task<IActionResult> GetAnimals(string DNI)
+
+    // e · GET /api/adoptants/12345678Z/animals
+    [HttpGet("{dni}/animals")]
+    public async Task<IActionResult> GetAnimals(string dni)
     {
-        return await _adoptantService.GetAnimals(DNI);
+        return await _adoptantService.GetAnimals(dni);
+    }
+    [HttpPost("{dni}/adopta/{codiXip}")]                                    // POST /api/animals
+    public async Task<IActionResult> Adoptar(string dni, string codiXip)
+    {
+        return await _adoptantService.Adoptar(dni, codiXip);
     }
 }
